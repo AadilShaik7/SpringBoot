@@ -1,9 +1,7 @@
 package com.example.Ecommerce.model;
 
-import jakarta.persistence.Entity;
-import jakarta.persistence.GeneratedValue;
-import jakarta.persistence.GenerationType;
-import jakarta.persistence.Id;
+import com.fasterxml.jackson.annotation.JsonFormat;
+import jakarta.persistence.*;
 import lombok.AllArgsConstructor;
 import lombok.Data;
 import lombok.NoArgsConstructor;
@@ -22,12 +20,19 @@ public class Product {
     @GeneratedValue(strategy = GenerationType.IDENTITY)
     private int id;
     private String name;
-    private String description;
+    private String desc;
     private String brand;
-    private String categories;
+    private String category;
     private BigDecimal price;
+    @JsonFormat(pattern = "yyyy-MM-dd")
     private Date releaseDate;
-    private int quantity;
+    private int stockQuantity;
+    private int available;
 
+    private String imageName;
+    private String imageType;
+
+    @Lob
+    private byte[] imageData;
 
 }
